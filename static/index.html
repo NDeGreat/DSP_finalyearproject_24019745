@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URL Safety Analyzer</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>URL Safety Analyzer</h1>
+      <p class="subtitle">Local machine-learning URL risk analysis — no external reputation services involved.</p>
+    </header>
+
+    <main>
+      <form id="analyze-form" class="analyze-form" novalidate>
+        <div class="input-row">
+          <input
+            type="text"
+            id="url-input"
+            name="url"
+            placeholder="Enter a URL, e.g. https://example.com/login"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" id="submit-btn">Analyze</button>
+        </div>
+        <p id="validation-hint" class="hint"></p>
+      </form>
+
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+      <section id="risk-card" class="risk-card hidden">
+        <div class="risk-card-top">
+          <span id="verdict-badge" class="verdict-badge"></span>
+          <span id="confidence-label" class="confidence-label"></span>
+        </div>
+        <div class="meter-track">
+          <div id="confidence-meter-fill" class="meter-fill"></div>
+        </div>
+        <p id="domain-age-line" class="domain-age-line hidden"></p>
+      </section>
+
+      <section id="explainability" class="explainability hidden">
+        <h2>Why this verdict?</h2>
+        <p id="baseline-caption" class="baseline-caption"></p>
+        <table class="feature-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Value</th>
+              <th>Impact</th>
+            </tr>
+          </thead>
+          <tbody id="feature-table-body"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
